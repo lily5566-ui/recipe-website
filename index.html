@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="/input.css">
+  <title>cookmate.com</title>
+</head>
+<!-- LOGO -->
+
+<body class="bg-gray-200">
+  <div class="header border-b-2 border-gray-300 p-4">
+    <nav class="flex">
+      <div class="logo text-green-400 text-3xl mx-12 font-semibold">Cookmate</div>
+      <!-- SEARCH SECTION -->
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass text-gray-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+        <input type="text" 
+        id="searchInput"
+          class="w-[35vw] p-1 rounded-md pl-9 pr-3 py-2 bg-gray-200 border-2 border-gray-300 focus:border-green-400 outline-none"
+          placeholder="Search recipes, cuisines, ingredients" required>
+      </div>
+      <!-- NAVBAR SECTION -->
+      <div class="links flex justify-center items-center">
+        <ul class="flex mx-14 space-x-10">
+          <a href="index.html"><li class="cursor-pointer hover:text-green-400">Home</li></a>
+          <a href="myprofile.html"><li class="cursor-pointer hover:text-green-400">My Profile</li></a>
+          <li class="cursor-pointer hover:text-green-400"><i class="fa-solid fa-user"></i> Login</li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Search suggestions -->
+    <div id="suggestions"
+      class="absolute top-full left-0 w-full bg-white shadow-lg rounded-md z-50">
+    </div>
+  </div>
+
+  <main class="flex gap-6 p-4">
+    <!-- LEFT SIDEBAR -->
+    <div class="left border-2 border-gray-300 w-[20vw] p-3">
+      <h3 class="font-medium border-b-2 pb-2 border-gray-300">
+        <i class="fa-solid fa-arrow-trend-up"></i> Trending Tags
+      </h3>
+      <div class="flex flex-wrap gap-2 text-xs pt-2 cursor-pointer ">
+        <p class="border filter-tag rounded-xl border-gray-300 px-3 py-1">Quick</p>
+        <p class="border filter-tag rounded-xl border-gray-300 px-3 py-1">Healthy</p>
+        <p class="border filter-tag rounded-xl border-gray-300 px-3 py-1">Family-friendly</p>
+        <p class="border filter-tag rounded-xl border-gray-300 px-3 py-1">Budget-friendly</p>
+      </div>
+
+      <div class="cuisines mt-4">
+        <h3 class="font-medium">Cuisines</h3>
+        <div class="flex flex-wrap gap-2 text-xs pt-2 ">
+          <p class="border rounded-xl border-gray-300 px-3 py-1">American</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Italian</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Mexican</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Thai</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Mediterranean</p>
+        </div>
+      </div>
+
+      <div class="Diets mt-4">
+        <h3 class="font-medium">Diets & Lifestyles</h3>
+        <p class="text-xs text-gray-400 mt-1">Diet</p>
+        <div class="flex flex-wrap gap-2 text-xs pt-2">
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Gluten-free</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Keto</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Vegan</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Vegetarian</p>
+        </div>
+
+        <p class="text-xs text-gray-400 mt-3">Lifestyle</p>
+        <div class="flex flex-wrap gap-2 text-xs pt-2">
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Bold flavors</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Budget-friendly</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Family-friendly</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Healthy</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Meal prep</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Quick</p>
+        </div>
+      </div>
+
+      <div class="cooking mt-4">
+        <h3 class="font-medium">
+          <i class="fa-solid fa-clock text-gray-600 mr-1"></i>Quick Filters
+        </h3>
+        <p class="text-xs text-gray-400 mt-1">Cooking time</p>
+        <div class="flex flex-wrap gap-2 text-xs pt-2">
+          <p class="border rounded-xl border-gray-300 px-3 py-1">&gt;20min</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">&lt;40min</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">20-40min</p>
+        </div>
+
+        <p class="text-xs text-gray-400 mt-3">Difficulty</p>
+        <div class="flex flex-wrap gap-2 text-xs pt-2">
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Easy</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Medium</p>
+          <p class="border rounded-xl border-gray-300 px-3 py-1">Hard</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT MAIN CONTENT -->
+    <div class="right flex-1">
+      <h1 class="text-2xl font-bold">Discover Recipes</h1>
+      <p class="text-gray-600">Find inspiration for your next home cooked meal.</p>
+      <br>
+      <h2 class="text-xl font-semibold">For You</h2>
+
+      <!--recipe cards grid-->
+      <div class="grid grid-cols-[repeat(3,16vw)] gap-4 justify-start">
+
+        <!-- recipe-card1 -->
+        <article
+          class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh] recipe-card flex-col rounded-xl hover:border-green-200" id="biryan-card">
+
+          <!-- IMAGE -->
+          <div class="relative">
+            <div class="h-44 shrink-0">
+              <img src="biryani.jpg" alt="" class="w-full h-full object-cover">
+
+              <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                Medium
+              </span>
+            </div>
+          </div>
+
+          <!-- TITLE ---->
+          <p class="mx-3 my-3 font-medium shrink-0">One-Pot Biryani</p>
+
+          <!-- TIME AND RATING -->
+          <div class="flex items-center flex-wrap gap-1 mx-2 my-5 shrink-0">
+
+            <span class="text-sm">
+              <i class="fa-solid fa-clock text-gray-600"></i>
+              50 min
+            </span>
+
+            <span class="text-sm">
+              <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+              4.5
+            </span>
+
+            <!-- CATEGORY BUTTONS -->
+
+            <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Indian</button>
+
+            <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Non-veg</button>
+
+            <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+              <p class="text-md "><i
+                  class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                  <div class="relative">
+              <p class="text-md "><i
+                  class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                   <div class="share-options hidden absolute bg-white text-gray-500 right-0  bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+            </span>
+          </div>
+        </article>
+
+        <!-- Recipe card-2 -->
+        <article
+          class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh] recipe-card  flex-col rounded-xl hover:border-green-200" id="french-fry">
+
+          <!-- IMAGE -->
+          <div class="relative">
+            <div class="h-44 shrink-0">
+              <img src="fries.jpg" alt="" class="w-full h-full object-cover">
+
+              <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                Easy
+              </span>
+            </div>
+          </div>
+          <!-- TITLE -->
+          <p class="mx-3 my-3 font-medium shrink-0">French Fries</p>
+          
+          <!-- TIME AND RATING -->
+          <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+            <span class="text-sm">
+              <i class="fa-solid fa-clock text-gray-600"></i>
+              20 min
+            </span>
+
+            <span class="text-sm">
+              <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+              4
+            </span>
+
+            <!-- CATEGORY BUTTONS -->
+            <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Hot&Spicy</button>
+            <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+            <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+              <p class="text-md "><i
+                  class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                  <div class="relative">
+              <p class="text-md "><i
+                  class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                   <div class="share-options hidden absolute bg-white text-gray-500 right-0  bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL"  target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+            </span>
+          </div>
+        </article>
+
+        <!-- Recipe card-3 -->
+        <article
+          class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh] recipe-card flex-col rounded-xl hover:border-green-200" id="paneer">
+
+          <!-- IMAGE -->
+          <div class="relative">
+            <div class="h-44 shrink-0">
+              <img src="paneer.jpg" alt="" class="w-full h-full object-cover">
+
+              <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                Medium
+              </span>
+            </div>
+          </div>
+          <!-- TITLE -->
+          <p class="mx-3 my-3 font-medium shrink-0">Paneer Curry</p>
+          <!-- TIME AND RATING -->
+          <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+            <span class="text-sm">
+              <i class="fa-solid fa-clock text-gray-600"></i>
+              40 min
+            </span>
+
+            <span class="text-sm">
+              <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+              4.7
+            </span>
+
+            <!-- CATEGORY BUTTONS -->
+            <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Healthy</button>
+            <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+            <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+              <p class="text-md "><i
+                  class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                  <div class="relative">
+              <p class="text-md "><i
+                  class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                   <div class="share-options hidden absolute bg-white text-gray-500 right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+            </span>
+          </div>
+        </article>
+      </div>
+      <!-- NEXT PORTION FOR MENU INCLUDING SHOW MORE BTN -->
+      <section class="mt-4">
+        <h3 class="font-semibold text-xl">Quick Weeknight Dinners</h3>
+
+        <div class="flex justify-end mt-4 w-full">
+          <button id="showMoreBtn"
+            class="text-md text-white font-medium border-2 bg-green-400 border-gray-400 p-1 rounded-full hover:text-red-400 right-2 ml-auto">
+            Show More>>
+          </button>
+
+          <button
+            class="text-md text-white border-2 border-gray-400 rounded-full bg-green-400 p-1 font-medium hover:text-red-400 right-6 ml-auto hidden"
+            id="backBtn">
+            Back<< </button>
+        </div>
+
+        <!-- GRID CONTENT -->
+        <div class="grid grid-cols-[repeat(4,20vw)] gap-2 pt-3 justify-start" id="recipeGrid">
+
+          <!-- ARTICLE PART (CARDS)-->
+          <article
+            class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200 recipe-card" id="pasta">
+
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="pasta.jpg" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Medium
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">One-Pot Pasta Primavera</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                40 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.7
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Fast</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500 right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                    </div>
+              </span>
+            </div>
+          </article>
+          <!-- CARD2 -->
+          <article
+            class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200 recipe-card" id="fried-rice">
+
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="rice.jpg" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Easy
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Fried Rice</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                40 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.7
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Fast</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500 right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+          <!-- CARD3 -->
+          <article
+            class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200 recipe-card" id="dhido">
+
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="dhido.jpg" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Medium
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Dhido Set</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                40 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.7
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Fast</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500  right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+          <!-- CARD4 -->
+          <article
+            class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200" id="nepaliset">
+
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="nepaliset.jpg" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Medium
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Nepali Khana Set</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                40 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.9
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Fast</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500  right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+          <!-- CARD5 -->
+          <article
+            class="recipe-card hidden border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200" id="pad-thai">
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="pad-thai.jpg" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Medium
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Pad Thai</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                30 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.2
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Thai</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500 right-0  bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+          <!-- CARD6 -->
+          <article
+            class=" recipe-card hidden border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200 " id="meat">
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="meat-loaf.jpg" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Medium
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Meat Loaf</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                40 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.5
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Fast</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500 right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+          <!-- CARD7 -->
+          <article
+            class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200 recipe-card hidden" id="mushroom">
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="cremy-mushroom-penne.png" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Easy
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Creamy Mushroom Penne</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                20 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.8
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Fast</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500 right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+          <!-- CARD8 -->
+          <article
+            class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200 recipe-card hidden" id="chore">
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="chore-bature.png" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Medium
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Chore Bature</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                40 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.3
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Fast</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500 right-0  bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+          <!-- CARD9 -->
+          <article
+            class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200 recipe-card hidden" id="pizza">
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="loaded-cheese-pizza.png" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Hard
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Loaded Cheese Pizza</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                40 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.9
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Fast</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500 right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+          <!-- CARD10 -->
+          <article
+            class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200 recipe-card hidden" id="rolls">
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="spring-rolls.png" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Hard
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Yummy Spring Rolls</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                35 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.4
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Fast</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                    <div class="relative">
+                <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 hover:text-blue-600 share-btn cursor-pointer"></i>Share</p>
+
+                     <div class="share-options hidden absolute bg-white text-gray-500 right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+
+          <!-- CARD11 -->
+          <article
+            class="border-2 border-gray-400 overflow-hidden bg-white flex h-[45vh]  flex-col rounded-xl hover:border-green-200 recipe-card hidden" id="samosa">
+            <!-- IMAGE -->
+            <div class="relative">
+              <div class="h-44 shrink-0">
+                <img src="samosa.png" alt="" class="w-full h-full object-cover">
+
+                <span class="absolute top-2 left-2
+                 bg-green-100 text-green-700
+                 text-xs px-3 py-1 rounded-full">
+                  Easy
+                </span>
+              </div>
+            </div>
+            <!-- TITLE -->
+            <p class="mx-3 my-3 font-medium shrink-0">Samosa</p>
+            <!-- TIME AND RATING -->
+            <div class="flex items-center flex-wrap gap-2 mx-2 my-5 shrink-0">
+
+              <span class="text-sm">
+                <i class="fa-solid fa-clock text-gray-600"></i>
+                25 min
+              </span>
+
+              <span class="text-sm">
+                <i class="fa-solid fa-arrow-trend-up mx-1"></i>
+                4.7
+              </span>
+
+              <!-- CATEGORY BUTTONS -->
+              <button class="border-2 border-gray-300 rounded-md bg-green-200 p-1 text-sm">Qucik</button>
+              <button class="border-2 border-gray-300 rounded-md bg-blue-200 p-1 text-sm">Easy</button>
+
+              <span class="line h-0.5 w-[15vw] mx-1 flex justify-between bg-gray-300">
+                <p class="text-md "><i
+                    class="fa-regular fa-heart text-sm mx-1 pt-4 hover:text-red-600 cursor-pointer"></i>Save</p>
+                
+                  <div class="relative">
+                    <p class="text-md "><i
+                    class="fa-solid fa-share-nodes text-sm mx-1 pt-4 share-btn hover:text-blue-600 cursor-pointer"></i>Share</p>
+
+                    <div class="share-options hidden absolute bg-white text-gray-500 right-0 bottom-8 z-50 w-56 border rounded-lg">
+                      <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook text-blue-600"></i>
+                          Facebook
+                      </a>
+                      <a href="https://www.instagram.com/" target="_blank" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-instagram text-pink-500"></i>
+                          Instagram
+                      </a>
+
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Check%20out%20this%20recipe&body=YOUR_WEBSITE_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-solid fa-envelope text-red-500"></i>
+                          Gmail
+                      </a>
+
+                      <a href="https://www.facebook.com/dialog/send?link=YOUR_WEBSITE_URL&app_id=YOUR_APP_ID&redirect_uri=YOUR_REDIRECT_URL" target="_blank" class="block p-2 hover:bg-purple-500">
+                          <i class="fa-brands fa-facebook-messenger text-blue-500"></i>
+                          Messenger
+                      </a>
+                    </div>
+                  </div>
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      
+    <div class="flex justify-end mt-4 w-full cursor-pointer ">
+      <button class="text-md bg-green-500 text-white rounded-full p-2 hover:text-red-500" id="backToTop">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
+
+    </div>
+  </main>
+
+  <div id="recipe-popup"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
