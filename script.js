@@ -1,47 +1,39 @@
 //SHOWMORE & BACK BUTTONconst showMoreBtn=document.getElementById("showMoreBtn");
-const hiddenCards=document.querySelectorAll(".recipe-card.hidden");
-const backBtn=document.getElementById("backBtn");
+const showMoreBtn = document.getElementById("showMoreBtn");
+const backBtn = document.getElementById("backBtn");
 
-showMoreBtn.addEventListener("click", function(){
-   hiddenCards.forEach(function(article){
-      article.classList.remove("hidden");
-   });
-   showMoreBtn.classList.add("hidden");
+const recipeCards = document.querySelectorAll(".recipe-card");
+
+// Store which cards were initially hidden
+const initiallyHidden = [];
+
+recipeCards.forEach(function(recipe) {
+    if (recipe.classList.contains("hidden")) {
+        initiallyHidden.push(recipe);
+    }
 });
 
-showMoreBtn.addEventListener("click",function(){
-   backBtn.classList.remove("hidden");
-});
+showMoreBtn.addEventListener("click", function() {
 
-backBtn.addEventListener("click", function(){
-   hiddenCards.forEach(function(article){
-      article.classList.add("hidden");
-   });
-   backBtn.classList.add("hidden");
-   showMoreBtn.classList.remove("hidden");
-});
-
-// TRENDING TAGS
-let trendingTags=document.querySelectorAll(".filter-tag");
-let recipeCards=document.querySelectorAll(".recipe-card");
-
-trendingTags.forEach(function(tag){
-    tag.addEventListener("click",function(){
-        let selectedTag=tag.innerText.toLowerCase();
-    
-    recipeCards.forEach(function(recipe){
-        let recipeDetails=recipe.innerText.toLowerCase();
-
-        if(recipeDetails.includes(selectedTag)){
-              recipe.style.display="";
-        }else{
-            recipe.syle.display="none";
-        }
+    initiallyHidden.forEach(function(article) {
+        article.classList.remove("hidden");
     });
 
-    });
+    showMoreBtn.classList.add("hidden");
+    backBtn.classList.remove("hidden");
+
 });
 
+backBtn.addEventListener("click", function() {
+
+    initiallyHidden.forEach(function(article) {
+        article.classList.add("hidden");
+    });
+
+    backBtn.classList.add("hidden");
+    showMoreBtn.classList.remove("hidden");
+
+});
 
 //BACK TO TOP BUTTON
 
@@ -1127,6 +1119,177 @@ card14.addEventListener("click", function () {
 
     document.getElementById("close-popup").addEventListener("click", function () {
         popup.innerHTML = "";
+    });
+
+});
+
+// SIDEBAR FILTERS
+let filterOptions = document.querySelectorAll(".filter-option");
+let noResults = document.getElementById("noResults");
+
+filterOptions.forEach(function(option) {
+
+    option.addEventListener("click", function() {
+
+        let selectedFilter = option.innerText.toLowerCase().trim();
+        let matchedCount = 0;
+
+        recipeCards.forEach(function(recipe) {
+
+            let matched = false;
+
+            // Check category buttons
+            let categories = recipe.querySelectorAll(".recipe-category");
+
+            categories.forEach(function(category) {
+
+                if (category.innerText.toLowerCase().trim() === selectedFilter) {
+                    matched = true;
+                }
+
+            });
+
+            // Check cooking time
+            let timeText = recipe.innerText;
+            let timeMatch = timeText.match(/(\d+)\s*min/i);
+
+            if (timeMatch) {
+
+                let cookingTime = Number(timeMatch[1]);
+
+                if (selectedFilter === ">20min" && cookingTime > 20) {
+                    matched = true;
+                }
+
+                if (selectedFilter === "<40min" && cookingTime < 40) {
+                    matched = true;
+                }
+
+                if (selectedFilter === "20-40min" &&
+                    cookingTime >= 20 && cookingTime <= 40) {
+                    matched = true;
+                }
+
+            }
+
+            // Check difficulty badge
+            let difficulty = recipe.querySelector(".absolute.top-2.left-2");
+
+            if (difficulty &&
+                difficulty.innerText.toLowerCase().trim() === selectedFilter) {
+                matched = true;
+            }
+
+            // Display matching recipes
+            if (matched) {
+                recipe.style.display = "flex";
+                matchedCount++;
+            } else {
+                recipe.style.display = "none";
+            }
+
+        });
+
+        // Show unavailable message if no recipe matches
+        if (matchedCount === 0) {
+            noResults.classList.remove("hidden");
+        } else {
+            noResults.classList.add("hidden");
+        }
+
+    });
+
+});
+
+//SEARCH BAR
+let searchInput = document.getElementById("searchInput");
+let suggestions = document.getElementById("suggestions");
+
+// SHOW SEARCH SUGGESTIONS
+searchInput.addEventListener("input", function() {
+
+    let searchText = searchInput.value.toLowerCase().trim();
+
+    suggestions.innerHTML = "";
+
+    if (searchText === "") {
+        suggestions.classList.add("hidden");
+        return;
+    }
+
+    let matchedRecipes = [];
+
+    recipeCards.forEach(function(recipe) {
+
+        let recipeTitle = recipe.querySelector("p.font-medium");
+
+        if (recipeTitle && recipeTitle.innerText.toLowerCase().includes(searchText)) {
+            matchedRecipes.push(recipeTitle.innerText);
+        }
+
+    });
+
+    suggestions.classList.remove("hidden");
+
+    if (matchedRecipes.length === 0) {
+
+        suggestions.innerHTML = `
+            <p class="p-3 text-gray-500">
+                Sorry, no recipes available.
+            </p>
+        `;
+
+        return;
+    }
+
+
+    // DISPLAY SUGGESTIONS
+    matchedRecipes.forEach(function(name) {
+
+        let option = document.createElement("div");
+
+        option.innerText = name;
+        option.className = "p-3 cursor-pointer hover:bg-gray-200";
+
+
+        // WHEN A SUGGESTION IS CLICKED
+        option.addEventListener("click", function() {
+
+            searchInput.value = name;
+
+            suggestions.classList.add("hidden");
+
+            recipeCards.forEach(function(recipe) {
+
+                let recipeTitle = recipe.querySelector("p.font-medium");
+
+                if (recipeTitle && recipeTitle.innerText === name) {
+
+                    recipe.classList.remove("hidden");
+                    recipe.style.display = "";
+
+                    noResults.classList.add("hidden");
+
+                    recipe.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                } else {
+
+                    recipe.classList.add("hidden");
+
+                }
+
+            });
+
+            showMoreBtn.classList.add("hidden");
+            backBtn.classList.add("hidden");
+
+        });
+
+        suggestions.appendChild(option);
+
     });
 
 });
